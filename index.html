@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play Sprunki - An innovative interactive music creation game. Create unique beats and melodies in this engaging browser-based experience.">
+    <meta name="keywords" content="Sprunki, music game, interactive game, browser game, beat maker">
+    <meta property="og:title" content="Sprunki - Interactive Music Creation Game | GameBoss">
+    <meta property="og:description" content="Create amazing music with Sprunki - the ultimate interactive beat-making experience">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gameboss.site">
+    <title>Sprunki - Interactive Music Creation Game | GameBoss</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1d1d1f;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+        
+        .tagline {
+            font-size: 20px;
+            color: #6e6e73;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+        
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .game-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 60px 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .game-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .game-preview h3 {
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .game-preview p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 17px;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .play-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .play-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .play-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .play-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+        
+        .play-button span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .play-button-icon {
+            margin-left: 10px;
+            font-size: 20px;
+        }
+        
+        .game-note {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #6e6e73;
+        }
+        
+        .info-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .info-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        
+        .info-section h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .info-section p {
+            font-size: 17px;
+            color: #6e6e73;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .info-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-section ul li {
+            font-size: 17px;
+            color: #6e6e73;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.8;
+        }
+        
+        .info-section ul li:before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .feature-card h4 {
+            color: #667eea;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            font-size: 15px;
+            color: #6e6e73;
+            margin-bottom: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+        
+        footer a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        footer a:hover {
+            color: #fff;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .tagline {
+                font-size: 18px;
+            }
+            
+            .info-section {
+                padding: 25px;
+            }
+            
+            .info-section h2 {
+                font-size: 28px;
+            }
+            
+            .info-section h3 {
+                font-size: 22px;
+            }
+            
+            .game-container {
+                padding: 30px 20px;
+            }
+            
+            .game-preview {
+                padding: 40px 20px;
+            }
+            
+            .game-icon {
+                font-size: 60px;
+            }
+            
+            .game-preview h3 {
+                font-size: 24px;
+            }
+            
+            .play-button {
+                font-size: 16px;
+                padding: 15px 40px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+            
+            .tagline {
+                font-size: 16px;
+            }
+            
+            header {
+                padding: 30px 15px 20px;
+            }
+            
+            .info-section {
+                padding: 20px;
+            }
+            
+            .info-section h2 {
+                font-size: 24px;
+            }
+            
+            .info-section p,
+            .info-section ul li {
+                font-size: 16px;
+            }
+            
+            .game-preview h3 {
+                font-size: 20px;
+            }
+            
+            .play-button {
+                font-size: 15px;
+                padding: 14px 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">GameBoss.Site</div>
+            <h1>Sprunki</h1>
+            <p class="tagline">Create unique beats and unleash your musical creativity</p>
+        </header>
+        
+        <div class="game-container">
+            <div class="game-preview">
+                <div class="game-icon">🎵</div>
+                <h3>Ready to Create Amazing Music?</h3>
+                <p>Click the button below to start your musical journey</p>
+            </div>
+            
+            <a href="https://wolf-hal.itch.io/incredibox-sprunki" target="_blank" class="play-button">
+                <span>Play Sprunki Now<span class="play-button-icon">▶</span></span>
+            </a>
+            
+            <p class="game-note">The game will open in a new tab</p>
+        </div>
+        
+        <div class="info-section">
+            <h2>About Sprunki</h2>
+            <p>Sprunki is an innovative interactive music creation game that lets you craft unique beats and melodies with intuitive drag-and-drop mechanics. Whether you're a seasoned musician or just starting your creative journey, Sprunki offers an accessible platform to express yourself through sound.</p>
+            
+            <h3>How to Play</h3>
+            <ul>
+                <li><strong>Choose Your Characters:</strong> Select from a diverse roster of animated characters, each representing different sounds and musical elements</li>
+                <li><strong>Create Your Mix:</strong> Drag and drop characters onto the stage to layer sounds and build your unique composition</li>
+                <li><strong>Experiment Freely:</strong> Mix and match different combinations to discover new rhythms, harmonies, and musical patterns</li>
+                <li><strong>Record & Share:</strong> Save your creations and share them with friends to showcase your musical talent</li>
+                <li><strong>Unlock Bonuses:</strong> Find special character combinations to unlock hidden animations and bonus sounds</li>
+            </ul>
+            
+            <h3>Game Features</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🎵 Intuitive Interface</h4>
+                    <p>Simple drag-and-drop controls make music creation accessible to everyone</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🎨 Creative Freedom</h4>
+                    <p>Endless combinations allow for unlimited musical experimentation</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🎭 Unique Characters</h4>
+                    <p>Each character brings distinctive sounds and animations to your mix</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌟 Hidden Surprises</h4>
+                    <p>Discover secret combinations that unlock special content</p>
+                </div>
+            </div>
+            
+            <h3>Tips for Success</h3>
+            <ul>
+                <li><strong>Start Simple:</strong> Begin with a basic rhythm and gradually add layers to build complexity</li>
+                <li><strong>Balance Your Mix:</strong> Ensure a good balance between beats, melodies, and effects for the best sound</li>
+                <li><strong>Explore Combinations:</strong> Don't be afraid to try unusual character pairings – you might discover something amazing</li>
+                <li><strong>Listen Carefully:</strong> Pay attention to how different sounds interact and complement each other</li>
+                <li><strong>Have Fun:</strong> There's no wrong way to play – let your creativity flow naturally</li>
+            </ul>
+            
+            <h3>Why Play Sprunki?</h3>
+            <p>Sprunki stands out as a unique musical experience that combines entertainment with creativity. It's perfect for music lovers of all ages and skill levels. The game encourages experimentation and rewards creative thinking, making every session a new adventure in sound design.</p>
+            
+            <p>Whether you want to create chill beats for relaxation, energetic rhythms to pump you up, or experimental soundscapes that push boundaries, Sprunki gives you all the tools you need. The intuitive interface means you can start making music within seconds, while the depth of the system ensures you'll keep discovering new possibilities for hours.</p>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 <a href="https://gameboss.site">GameBoss.Site</a> | Play Sprunki Online | All Rights Reserved</p>
+        </footer>
+    </div>
+</body>
+</html>
